@@ -1,0 +1,19 @@
+users:
+  admin:
+    disabled: false
+    displayname: 'Admin'
+    email: 'admin@example.com'
+    password: '$argon2id$v=19$m=65536,t=3,p=4$fBjrEaAIeAzUzuwzBdN8EQ$ETZhthbXmw2wAx/RluTIZG9g6TCiDdGt+n7FJj17/oA' # password
+    groups: ['user', 'admin']
+  john:
+    disabled: false
+    displayname: 'John'
+    email: 'john@example.com'
+    password: '$argon2id$v=19$m=65536,t=3,p=4$fBjrEaAIeAzUzuwzBdN8EQ$ETZhthbXmw2wAx/RluTIZG9g6TCiDdGt+n7FJj17/oA' # password
+    groups: ['user', 'admin']
+  jane:
+    disabled: false
+    displayname: 'Jane'
+    email: 'jane@example.com'
+    password: '$argon2id$v=19$m=65536,t=3,p=4$fBjrEaAIeAzUzuwzBdN8EQ$ETZhthbXmw2wAx/RluTIZG9g6TCiDdGt+n7FJj17/oA' # password
+    groups: ['user']

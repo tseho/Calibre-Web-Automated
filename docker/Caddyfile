@@ -1,0 +1,10 @@
+auth.localhost {
+  tls internal
+  reverse_proxy authelia:9091
+}
+cwa.localhost {
+  header X-Forwarded-Proto "https"
+  header X-Forwarded-Scheme "https"
+  tls internal
+  reverse_proxy calibre-web-automated:8083
+}

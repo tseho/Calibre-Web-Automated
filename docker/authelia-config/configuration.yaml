@@ -1,0 +1,82 @@
+theme: 'dark'
+
+server:
+  address: 'tcp://:9091/'
+  timeouts:
+    read: 10s
+    write: 10s
+    idle: 60s
+
+log:
+  level: 'debug'
+
+telemetry:
+  metrics:
+    enabled: false
+
+authentication_backend:
+  password_reset:
+    disable: true
+  file:
+    path: '/config/users.yaml'
+    watch: false
+
+storage:
+  encryption_key: 'this_is_really_unsecure_change_me'
+  local:
+    path: '/data/db.sqlite3'
+
+# default_redirection_url: http://localhost:8084/authenticated
+
+session:
+  secret: 'this_is_really_unsecure_change_me'
+
+  inactivity: 30 days
+  expiration: 6 months
+  remember_me: -1
+
+  cookies:
+    - domain: 'auth.localhost'
+      authelia_url: 'https://auth.localhost'
+      default_redirection_url: 'https://auth.localhost/authenticated'
+    # - domain: '172.21.0.1'
+    #   authelia_url: 'https://172.21.0.1:8084'
+      # default_redirection_url: 'http://172.21.0.1:8084/authenticated'
+
+notifier:
+  disable_startup_check: false
+  filesystem:
+    filename: '/data/notification.txt'
+
+access_control:
+  default_policy: 'one_factor'
+
+identity_providers:
+  oidc:
+    hmac_secret: 'this_is_really_unsecure_change_me'
+    jwks:
+      - key_id: 'default'
+        algorithm: 'RS256'
+        use: 'sig'
+        key: {{ secret "/config/oidc.pem" | mindent 10 "|" | msquote }}
+    lifespans:
+      access_token: '1h'
+      authorize_code: '1m'
+      id_token: '1h'
+      refresh_token: '2h'
+    clients:
+      - client_id: 'cwa'
+        client_name: 'Calibre Web Automated'
+        client_secret: 'unsecure'
+        public: false
+        authorization_policy: 'one_factor'
+        require_pkce: false
+        redirect_uris:
+          - 'https://cwa.localhost/login/generic/authorized'
+        scopes:
+          - 'openid'
+          - 'profile'
+          - 'email'
+          - 'groups'
+        userinfo_signed_response_alg: 'none'
+        token_endpoint_auth_method: 'client_secret_basic'
